@@ -1,0 +1,19 @@
+# configs/baseline.yaml
+# ---------------------
+# Reproducible configuration for the CNN Baseline experiment.
+# Run: python src/train.py --model cnn $(python -c "
+#   import yaml, sys
+#   c = yaml.safe_load(open('configs/baseline.yaml'))
+#   print(' '.join(f'--{k.replace(\"_\",\"-\")} {v}' for k,v in c.items()))
+# ")
+
+model: cnn
+data_root: data/raw
+img_size: 32
+epochs: 30
+batch_size: 64
+lr: 0.001
+patience: 7
+no_augment: false
+seed: 42
+output_dir: results/run_cnn_baseline
